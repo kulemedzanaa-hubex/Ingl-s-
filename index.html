@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="pt-BR" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inglês em 69 Dias - Descubra seu Potencial</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Plus Jakarta Sans', sans-serif; }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #0a1628 0%, #0d2847 50%, #0f172a 100%);
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .glow-green {
+      box-shadow: 0 0 40px rgba(16, 185, 129, 0.15);
+    }
+    
+    .option-card {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .option-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    
+    .option-card.selected {
+      border-color: #10b981;
+      background: rgba(16, 185, 129, 0.15);
+    }
+    
+    .progress-fill {
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .fade-in {
+      animation: fadeIn 0.4s ease-out;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .pulse-dot {
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 0.4; }
+      50% { opacity: 1; }
+    }
+    
+    .analyzing-dots span {
+      animation: analyzing 1.4s infinite;
+    }
+    
+    .analyzing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .analyzing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    
+    @keyframes analyzing {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+    
+    input::placeholder {
+      color: rgba(148, 163, 184, 0.6);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 40px rgba(16, 185, 129, 0.3);
+    }
+    
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full gradient-bg text-white overflow-auto">
+  <div id="app" class="min-h-full w-full flex flex-col">
+   <!-- Header -->
+   <header class="w-full py-6 px-4">
+    <div class="max-w-2xl mx-auto flex items-center justify-center">
+     <div class="flex items-center gap-2">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center">
+       <span class="text-white font-bold text-sm">69</span>
+      </div><span id="logo-text" class="text-lg font-semibold text-white/90">Inglês em 69 Dias</span>
+     </div>
+    </div>
+   </header><!-- Main Content -->
+   <main class="flex-1 w-full px-4 pb-8">
+    <div class="max-w-xl mx-auto">
+     <!-- Progress Bar Container -->
+     <div id="progress-container" class="mb-8 hidden">
+      <div class="flex items-center justify-between mb-2">
+       <span class="text-sm text-slate-400">Progresso</span> <span id="progress-text" class="text-sm text-emerald-400 font-medium">0/7</span>
+      </div>
+      <div class="h-2 bg-slate-800/50 rounded-full overflow-hidden">
+       <div id="progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-emerald-400 progress-fill rounded-full" style="width: 0%"></div>
+      </div>
+     </div><!-- Quiz Container -->
+     <div id="quiz-container" class="glass-card rounded-2xl p-8 glow-green">
+      <!-- Page 0: Introduction -->
+      <div id="page-0" class="quiz-page fade-in">
+       <div class="text-center mb-8">
+        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-500/10 border border-emerald-500/20 mb-6">
+         <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span> <span class="text-emerald-400 text-sm font-medium">Teste Gratuito • 2 minutos</span>
+        </div>
+        <h1 id="main-headline" class="text-2xl md:text-3xl font-bold mb-4 leading-tight">Descubra se o seu nível de inglês está travando o seu crescimento.</h1>
+        <p class="text-slate-400 text-lg">Leva apenas 2 minutos. Seu resultado pode explicar muita coisa.</p>
+       </div><button id="start-btn" onclick="startQuiz()" class="btn-primary w-full py-4 rounded-xl text-white font-semibold text-lg flex items-center justify-center gap-2"> <span id="start-button-text">COMEÇAR AVALIAÇÃO</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+        </svg></button>
+       <p class="text-center text-slate-500 text-sm mt-4">🔒 Suas respostas são confidenciais</p>
+      </div><!-- Page 1: Question 1 -->
+      <div id="page-1" class="quiz-page hidden">
+       <div class="fade-in">
+        <p class="text-emerald-400 text-sm font-medium mb-2">Pergunta 1 de 7</p>
+        <h2 class="text-xl md:text-2xl font-bold mb-6">Você fala inglês hoje?</h2>
+        <div class="space-y-3" id="q1-options">
+         <button onclick="selectOption(1, 'Não falo nada')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Não falo nada</span> </button> <button onclick="selectOption(1, 'Sei o básico')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Sei o básico</span> </button> <button onclick="selectOption(1, 'Entendo, mas não falo')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Entendo, mas não falo</span> </button> <button onclick="selectOption(1, 'Consigo conversar com dificuldade')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Consigo conversar com dificuldade</span> </button> <button onclick="selectOption(1, 'Já falo razoavelmente bem')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Já falo razoavelmente bem</span> </button>
+        </div>
+       </div>
+      </div><!-- Page 2: Question 2 -->
+      <div id="page-2" class="quiz-page hidden">
+       <div class="fade-in">
+        <p class="text-emerald-400 text-sm font-medium mb-2">Pergunta 2 de 7</p>
+        <h2 class="text-xl md:text-2xl font-bold mb-6">Se hoje surgisse uma bolsa de estudos internacional, você estaria preparado?</h2>
+        <div class="space-y-3" id="q2-options">
+         <button onclick="selectOption(2, 'Sim')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Sim</span> </button> <button onclick="selectOption(2, 'Talvez')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Talvez</span> </button> <button onclick="selectOption(2, 'Não')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Não</span> </button> <button onclick="selectOption(2, 'Nunca pensei nisso')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Nunca pensei nisso</span> </button>
+        </div>
+       </div>
+      </div><!-- Page 3: Question 3 -->
+      <div id="page-3" class="quiz-page hidden">
+       <div class="fade-in">
+        <p class="text-emerald-400 text-sm font-medium mb-2">Pergunta 3 de 7</p>
+        <h2 class="text-xl md:text-2xl font-bold mb-6">Você já perdeu alguma oportunidade por não saber inglês?</h2>
+        <div class="space-y-3" id="q3-options">
+         <button onclick="selectOption(3, 'Sim')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Sim</span> </button> <button onclick="selectOption(3, 'Acho que sim')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Acho que sim</span> </button> <button onclick="selectOption(3, 'Provavelmente')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Provavelmente</span> </button> <button onclick="selectOption(3, 'Não')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Não</span> </button>
+        </div>
+       </div>
+      </div><!-- Page 4: Question 4 -->
+      <div id="page-4" class="quiz-page hidden">
+       <div class="fade-in">
+        <p class="text-emerald-400 text-sm font-medium mb-2">Pergunta 4 de 7</p>
+        <h2 class="text-xl md:text-2xl font-bold mb-6">Seu currículo hoje está no mesmo nível de quem fala inglês fluente?</h2>
+        <div class="space-y-3" id="q4-options">
+         <button onclick="selectOption(4, 'Sim')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Sim</span> </button> <button onclick="selectOption(4, 'Não')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Não</span> </button> <button onclick="selectOption(4, 'Nunca comparei')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Nunca comparei</span> </button> <button onclick="selectOption(4, 'Não faço ideia')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Não faço ideia</span> </button>
+        </div>
+       </div>
+      </div><!-- Page 5: Question 5 -->
+      <div id="page-5" class="quiz-page hidden">
+       <div class="fade-in">
+        <p class="text-emerald-400 text-sm font-medium mb-2">Pergunta 5 de 7</p>
+        <h2 class="text-xl md:text-2xl font-bold mb-6">Você se sentiria confortável viajando sozinho para outro país?</h2>
+        <div class="space-y-3" id="q5-options">
+         <button onclick="selectOption(5, 'Sim')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Sim</span> </button> <button onclick="selectOption(5, 'Com dificuldade')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Com dificuldade</span> </button> <button onclick="selectOption(5, 'Não')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Não</span> </button> <button onclick="selectOption(5, 'Dependeria de tradutor')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Dependeria de tradutor</span> </button>
+        </div>
+       </div>
+      </div><!-- Page 6: Question 6 -->
+      <div id="page-6" class="quiz-page hidden">
+       <div class="fade-in">
+        <p class="text-emerald-400 text-sm font-medium mb-2">Pergunta 6 de 7</p>
+        <h2 class="text-xl md:text-2xl font-bold mb-6">O que mais te incomoda sobre não falar inglês?</h2>
+        <div class="space-y-3" id="q6-options">
+         <button onclick="selectOption(6, 'Sentir que estou atrás')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Sentir que estou atrás</span> </button> <button onclick="selectOption(6, 'Vergonha')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Vergonha</span> </button> <button onclick="selectOption(6, 'Falta de oportunidades')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Falta de oportunidades</span> </button> <button onclick="selectOption(6, 'Travar ao tentar falar')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Travar ao tentar falar</span> </button> <button onclick="selectOption(6, 'Não entender filmes / conteúdos')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">Não entender filmes / conteúdos</span> </button>
+        </div>
+       </div>
+      </div><!-- Page 7: Question 7 -->
+      <div id="page-7" class="quiz-page hidden">
+       <div class="fade-in">
+        <p class="text-emerald-400 text-sm font-medium mb-2">Pergunta 7 de 7</p>
+        <h2 class="text-xl md:text-2xl font-bold mb-6">Se você tivesse um método claro e direto, quanto tempo dedicaria por dia?</h2>
+        <div class="space-y-3" id="q7-options">
+         <button onclick="selectOption(7, '10 minutos')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">10 minutos</span> </button> <button onclick="selectOption(7, '20 minutos')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">20 minutos</span> </button> <button onclick="selectOption(7, '30 minutos')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">30 minutos</span> </button> <button onclick="selectOption(7, '1 hora')" class="option-card w-full p-4 rounded-xl border border-slate-700/50 text-left hover:cursor-pointer"> <span class="text-slate-200">1 hora</span> </button>
+        </div>
+       </div>
+      </div><!-- Page 8: Lead Capture -->
+      <div id="page-8" class="quiz-page hidden">
+       <div class="fade-in">
+        <div class="text-center mb-8">
+         <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-emerald-500/20 flex items-center justify-center">
+          <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+         </div>
+         <h2 class="text-xl md:text-2xl font-bold mb-2">Estamos analisando seu perfil<span class="analyzing-dots"><span>.</span><span>.</span><span>.</span></span></h2>
+         <p class="text-emerald-400 font-medium mb-4">Seu resultado mostra algo importante.</p>
+         <p class="text-slate-400 text-sm">Nem todo mundo está pronto para evoluir agora.<br>
+           Mas se você estiver, o próximo passo é simples.</p>
+        </div>
+        <form id="lead-form" onsubmit="submitLead(event)" class="space-y-4">
+         <div>
+          <label class="block text-sm text-slate-400 mb-2">Seu nome</label> <input type="text" id="input-name" required placeholder="Digite seu nome" class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700/50 text-white focus:outline-none focus:border-emerald-500/50 transition-colors">
+         </div>
+         <div>
+          <label class="block text-sm text-slate-400 mb-2">WhatsApp</label> <input type="tel" id="input-whatsapp" required placeholder="+258 84 000-0000" class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700/50 text-white focus:outline-none focus:border-emerald-500/50 transition-colors">
+         </div>
+         <div>
+          <label class="block text-sm text-slate-400 mb-2">Email</label> <input type="email" id="input-email" required placeholder="seu@email.com" class="w-full px-4 py-3 rounded-xl bg-slate-800/50 border border-slate-700/50 text-white focus:outline-none focus:border-emerald-500/50 transition-colors">
+         </div><button type="submit" id="submit-btn" class="btn-primary w-full py-4 rounded-xl text-white font-semibold text-lg flex items-center justify-center gap-2 mt-6"> <span id="result-button-text">👉 VER MEU RESULTADO</span> </button>
+         <p class="text-center text-slate-500 text-xs mt-4">🔒 Seus dados estão seguros e não serão compartilhados</p>
+        </form>
+       </div>
+      </div><!-- Page 9: Success / Redirect -->
+      <div id="page-9" class="quiz-page hidden">
+       <div class="fade-in text-center py-8">
+        <div class="w-20 h-20 mx-auto mb-6 rounded-full bg-emerald-500/20 flex items-center justify-center">
+         <svg class="w-10 h-10 text-emerald-400 animate-spin" fill="none" viewbox="0 0 24 24">
+          <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle> <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+         </svg>
+        </div>
+        <h2 class="text-2xl font-bold mb-3">Preparando seu resultado...</h2>
+        <p class="text-slate-400">Você será redirecionado em instantes.</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </main><!-- Footer -->
+   <footer class="w-full py-4 px-4 text-center">
+    <p class="text-slate-500 text-sm">© 2024 Inglês em 69 Dias. Todos os direitos reservados.</p>
+   </footer>
+  </div>
+  <script>
+    // State
+    let currentPage = 0;
+    let answers = {};
+    let isSubmitting = false;
+    
+    // Default configuration
+    const defaultConfig = {
+      logo_text: 'Inglês em 69 Dias',
+      main_headline: 'Descubra se o seu nível de inglês está travando o seu crescimento.',
+      start_button_text: 'COMEÇAR AVALIAÇÃO',
+      result_button_text: '👉 VER MEU RESULTADO',
+      background_color: '#0a1628',
+      surface_color: '#1e293b',
+      text_color: '#f1f5f9',
+      primary_color: '#10b981',
+      secondary_color: '#64748b'
+    };
+
+    // Element SDK initialization
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange: async (config) => {
+          const logoText = document.getElementById('logo-text');
+          if (logoText) logoText.textContent = config.logo_text || defaultConfig.logo_text;
+          
+          const mainHeadline = document.getElementById('main-headline');
+          if (mainHeadline) mainHeadline.textContent = config.main_headline || defaultConfig.main_headline;
+          
+          const startButtonText = document.getElementById('start-button-text');
+          if (startButtonText) startButtonText.textContent = config.start_button_text || defaultConfig.start_button_text;
+          
+          const resultButtonText = document.getElementById('result-button-text');
+          if (resultButtonText) resultButtonText.textContent = config.result_button_text || defaultConfig.result_button_text;
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => window.elementSdk.setConfig({ background_color: value })
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => window.elementSdk.setConfig({ surface_color: value })
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => window.elementSdk.setConfig({ text_color: value })
+            },
+            {
+              get: () => config.primary_color || defaultConfig.primary_color,
+              set: (value) => window.elementSdk.setConfig({ primary_color: value })
+            },
+            {
+              get: () => config.secondary_color || defaultConfig.secondary_color,
+              set: (value) => window.elementSdk.setConfig({ secondary_color: value })
+            }
+          ],
+          borderables: [],
+          fontEditable: undefined,
+          fontSizeable: undefined
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['logo_text', config.logo_text || defaultConfig.logo_text],
+          ['main_headline', config.main_headline || defaultConfig.main_headline],
+          ['start_button_text', config.start_button_text || defaultConfig.start_button_text],
+          ['result_button_text', config.result_button_text || defaultConfig.result_button_text]
+        ])
+      });
+    }
+
+    // Data SDK initialization
+    const dataHandler = {
+      onDataChanged(data) {
+        // This is a write-only lead capture form
+        // We don't need to display existing leads
+      }
+    };
+
+    if (window.dataSdk) {
+      window.dataSdk.init(dataHandler);
+    }
+
+    // Quiz functions
+    function startQuiz() {
+      showPage(1);
+      document.getElementById('progress-container').classList.remove('hidden');
+      updateProgress(1);
+    }
+
+    function showPage(pageNum) {
+      document.querySelectorAll('.quiz-page').forEach(page => {
+        page.classList.add('hidden');
+      });
+      
+      const targetPage = document.getElementById(`page-${pageNum}`);
+      if (targetPage) {
+        targetPage.classList.remove('hidden');
+        // Re-trigger animation
+        const innerDiv = targetPage.querySelector('.fade-in');
+        if (innerDiv) {
+          innerDiv.style.animation = 'none';
+          innerDiv.offsetHeight; // Trigger reflow
+          innerDiv.style.animation = null;
+        }
+      }
+      
+      currentPage = pageNum;
+      
+      // Hide progress bar on capture and success pages
+      if (pageNum >= 8) {
+        document.getElementById('progress-container').classList.add('hidden');
+      }
+    }
+
+    function updateProgress(questionNum) {
+      const percentage = (questionNum / 7) * 100;
+      document.getElementById('progress-bar').style.width = `${percentage}%`;
+      document.getElementById('progress-text').textContent = `${questionNum}/7`;
+    }
+
+    function selectOption(questionNum, answer) {
+      // Store answer
+      answers[`q${questionNum}`] = answer;
+      
+      // Visual feedback
+      const optionsContainer = document.getElementById(`q${questionNum}-options`);
+      if (optionsContainer) {
+        optionsContainer.querySelectorAll('.option-card').forEach(btn => {
+          btn.classList.remove('selected');
+        });
+        event.currentTarget.classList.add('selected');
+      }
+      
+      // Auto-advance after brief delay
+      setTimeout(() => {
+        if (questionNum < 7) {
+          showPage(questionNum + 1);
+          updateProgress(questionNum + 1);
+        } else {
+          // Go to lead capture
+          showPage(8);
+        }
+      }, 300);
+    }
+
+    async function submitLead(event) {
+      event.preventDefault();
+      
+      if (isSubmitting) return;
+      isSubmitting = true;
+      
+      const submitBtn = document.getElementById('submit-btn');
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg><span>Processando...</span>';
+      
+      const name = document.getElementById('input-name').value;
+      const whatsapp = document.getElementById('input-whatsapp').value;
+      const email = document.getElementById('input-email').value;
+      
+      const leadData = {
+        name,
+        whatsapp,
+        email,
+        q1_nivel_ingles: answers.q1 || '',
+        q2_bolsa_estudos: answers.q2 || '',
+        q3_perdeu_oportunidade: answers.q3 || '',
+        q4_curriculo: answers.q4 || '',
+        q5_viajar: answers.q5 || '',
+        q6_incomoda: answers.q6 || '',
+        q7_tempo_dedicar: answers.q7 || '',
+        created_at: new Date().toISOString()
+      };
+      
+      try {
+        if (window.dataSdk) {
+          const result = await window.dataSdk.create(leadData);
+          
+          if (result.isOk) {
+            showPage(9);
+            // Redirect to VSL after 2 seconds
+            setTimeout(() => {
+              // Replace with your actual VSL URL
+              window.open('https://your-vsl-url.com', '_blank');
+            }, 2000);
+          } else {
+            throw new Error('Erro ao salvar dados');
+          }
+        } else {
+          // Fallback if SDK not available
+          showPage(9);
+        }
+      } catch (error) {
+        console.error('Error submitting lead:', error);
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = '<span>👉 VER MEU RESULTADO</span>';
+        isSubmitting = false;
+        
+        // Show inline error
+        const form = document.getElementById('lead-form');
+        const existingError = form.querySelector('.error-message');
+        if (existingError) existingError.remove();
+        
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'error-message bg-red-500/10 border border-red-500/30 text-red-400 px-4 py-3 rounded-xl text-sm text-center mt-4';
+        errorDiv.textContent = 'Ocorreu um erro. Por favor, tente novamente.';
+        form.appendChild(errorDiv);
+        
+        setTimeout(() => errorDiv.remove(), 5000);
+      }
+    }
+
+    // Phone mask with +258
+    document.getElementById('input-whatsapp').addEventListener('input', function(e) {
+      let value = e.target.value.replace(/\D/g, '');
+      
+      // If doesn't start with 258, add it
+      if (!value.startsWith('258')) {
+        if (value.startsWith('84') || value.startsWith('85') || value.startsWith('86') || value.startsWith('87')) {
+          value = '258' + value.slice(2);
+        } else if (value.length > 0 && !value.startsWith('0')) {
+          value = '258' + value;
+        }
+      }
+      
+      if (value.length > 12) value = value.slice(0, 12);
+      
+      if (value.length > 0) {
+        if (value.length <= 3) {
+          value = `+${value}`;
+        } else if (value.length <= 5) {
+          value = `+${value.slice(0, 3)} ${value.slice(3)}`;
+        } else {
+          value = `+${value.slice(0, 3)} ${value.slice(3, 5)} ${value.slice(5)}`;
+        }
+      }
+      
+      e.target.value = value;
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d39e72dc01c738c',t:'MTc3MjA1MDgyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
